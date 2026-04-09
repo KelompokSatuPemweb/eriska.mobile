@@ -1,13 +1,16 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+// Path: components/DashboardSiswa.js
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { useRouter } from 'expo-router'; // Impor useRouter untuk navigasi
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function DashboardSiswa() {
+    const router = useRouter();  // Inisialisasi useRouter untuk navigasi
+
     const menuSiswa = [
-        { name: 'Tabungan', icon: 'account-balance-wallet' },
-        { name: 'Nilai', icon: 'assignment' },
-        { name: 'Jadwal', icon: 'event' },
-        { name: 'Absensi', icon: 'check-circle' },
+        { name: 'Tabungan', icon: 'account-balance-wallet', route: '/tabungan' },
+        { name: 'Nilai', icon: 'assignment', route: '/nilai' },
+        { name: 'Jadwal', icon: 'event', route: '/jadwal' },
+        { name: 'Absensi', icon: 'check-circle', route: '/absensi' },
     ];
 
     return (
@@ -20,10 +23,14 @@ export default function DashboardSiswa() {
 
             <View style={styles.menuGrid}>
                 {menuSiswa.map((item, index) => (
-                <TouchableOpacity key={index} style={styles.menuCard}>
-                    <MaterialIcons name={item.icon} size={32} color="#ff0000" />
-                    <Text style={styles.menuLabel}>{item.name}</Text>
-                </TouchableOpacity>
+                    <TouchableOpacity 
+                        key={index} 
+                        style={styles.menuCard} 
+                        onPress={() => router.push(item.route)}  // Navigasi ke halaman yang sesuai
+                    >
+                        <MaterialIcons name={item.icon} size={32} color="#ff0000" />
+                        <Text style={styles.menuLabel}>{item.name}</Text>
+                    </TouchableOpacity>
                 ))}
             </View>
         </ScrollView>
